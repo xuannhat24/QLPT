@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { ShieldCheck, Users, ShieldAlert } from 'lucide-react';
 
+
 export const AuthIllustration = ({ title, description, icon: Icon }: { title: string, description: string, icon: React.ElementType }) => {
   return (
     <div className="hidden md:flex md:w-1/2 relative overflow-hidden flat-illustration border-l border-orange-100 items-center justify-center p-12">
