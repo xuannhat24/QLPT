@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { supabase } from '../lib/supabase';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
+
+
 import { 
   Home, 
   Search, 
@@ -79,7 +79,7 @@ export const HomePage = ({
   return (
     <div className="min-h-screen flex flex-col">
       {/* Navbar */}
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate} activePath="home" />
+      
 
       <main>
         {/* Hero Section */}
@@ -380,7 +380,7 @@ export const HomePage = ({
       </main>
 
       {/* Footer */}
-      <Footer />
+      
     </div>
   );
 };

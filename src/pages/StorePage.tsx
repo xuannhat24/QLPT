@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
 import { useToast } from '../context/ToastContext';
 import { useCart } from '../context/CartContext';
 import { CartDrawer } from '../components/CartDrawer';
@@ -147,21 +145,13 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
         )}
       </button>
 
-      <Header 
-        user={user} 
-        onLogout={onLogout} 
-        onNavigate={onNavigate} 
-        activePath="store"
-      >
-        <StoreSearchBar 
-          value={searchQuery} 
-          onChange={setSearchQuery} 
-          onClear={() => setSearchQuery('')} 
-        />
-      </Header>
-
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
         <div className="flex flex-col gap-10">
+          <StoreSearchBar 
+            value={searchQuery} 
+            onChange={setSearchQuery} 
+            onClear={() => setSearchQuery('')} 
+          />
           {/* Hero Banner */}
           <section className="relative h-[250px] md:h-[300px] rounded-[32px] overflow-hidden shadow-2xl">
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent z-10"></div>
@@ -354,7 +344,6 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
         onSuccess={() => fetchProducts()} 
       />
 
-      <Footer />
     </div>
   );
 };

@@ -751,7 +751,7 @@ export const AdminPage = ({ user, onLogout, onNavigate }: AdminPageProps) => {
   // ===================== RENDER =====================
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate} activePath="admin" />
+      
 
       <div className="flex flex-1">
         {/* Sidebar */}

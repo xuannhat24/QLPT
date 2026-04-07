@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
 import { useToast } from '../context/ToastContext';
 import {
   LayoutGrid, Trash2, Edit3, PlusCircle, X, CheckCircle2, Loader2, ArrowLeft,
@@ -444,8 +442,7 @@ export const MyStorePage = ({ onNavigate, user, onLogout }: MyStorePageProps) =>
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate} activePath="my-store" />
-
+      
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
         <div className="flex flex-col gap-8">
 
@@ -558,7 +555,6 @@ export const MyStorePage = ({ onNavigate, user, onLogout }: MyStorePageProps) =>
         onSuccess={fetchData} 
       />
 
-      <Footer />
-    </div>
+          </div>
   );
 };

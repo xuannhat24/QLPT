@@ -10,7 +10,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { Header } from '../components/Header';
+
 import Messaging from '../components/Messaging';
 import { supabase } from '../lib/supabase';
 import { User as SupabaseUser } from '@supabase/supabase-js';
@@ -381,7 +381,7 @@ export const TenantPage = ({ onNavigate, user, onLogout, initialParams }: Tenant
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
       {/* Header */}
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate as any} activePath="tenant" />
+      
 
       <div className="flex flex-1">
         {/* Sidebar */}

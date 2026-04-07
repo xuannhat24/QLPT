@@ -1,0 +1,161 @@
+
+> react-example@0.0.0 lint
+> tsc --noEmit
+
+src/components/manage/AccountTab.tsx(4,27): error TS2307: Cannot find module '../components/Messaging' or its corresponding type declarations.
+src/components/manage/AccountTab.tsx(5,28): error TS2307: Cannot find module '../components/InputField' or its corresponding type declarations.
+src/components/manage/ContractsTab.tsx(4,27): error TS2307: Cannot find module '../components/Messaging' or its corresponding type declarations.
+src/components/manage/ContractsTab.tsx(5,28): error TS2307: Cannot find module '../components/InputField' or its corresponding type declarations.
+src/components/manage/ContractsTab.tsx(33,149): error TS2304: Cannot find name 'FileClock'.
+src/components/manage/ContractsTab.tsx(68,40): error TS2304: Cannot find name 'setContractFilter'.
+src/components/manage/ContractsTab.tsx(70,27): error TS2304: Cannot find name 'contractFilter'.
+src/components/manage/ContractsTab.tsx(81,24): error TS2304: Cannot find name 'Filter'.
+src/components/manage/ContractsTab.tsx(84,24): error TS2304: Cannot find name 'Download'.
+src/components/manage/ContractsTab.tsx(103,24): error TS2304: Cannot find name 'filteredContracts'.
+src/components/manage/ContractsTab.tsx(153,33): error TS2304: Cannot find name 'filteredContracts'.
+src/components/manage/InvoicesTab.tsx(4,27): error TS2307: Cannot find module '../components/Messaging' or its corresponding type declarations.
+src/components/manage/InvoicesTab.tsx(5,28): error TS2307: Cannot find module '../components/InputField' or its corresponding type declarations.
+src/components/manage/InvoicesTab.tsx(43,24): error TS2304: Cannot find name 'invoices'.
+src/components/manage/InvoicesTab.tsx(64,32): error TS2304: Cannot find name 'MoreHorizontal'.
+src/components/manage/ListingsTab.tsx(4,27): error TS2307: Cannot find module '../components/Messaging' or its corresponding type declarations.
+src/components/manage/ListingsTab.tsx(5,28): error TS2307: Cannot find module '../components/InputField' or its corresponding type declarations.
+src/components/manage/ListingsTab.tsx(24,34): error TS2304: Cannot find name 'setShowAddListingModal'.
+src/components/manage/ListingsTab.tsx(55,30): error TS2304: Cannot find name 'Ban'.
+src/components/manage/MessagesTab.tsx(4,27): error TS2307: Cannot find module '../components/Messaging' or its corresponding type declarations.
+src/components/manage/MessagesTab.tsx(5,28): error TS2307: Cannot find module '../components/InputField' or its corresponding type declarations.
+src/components/manage/RoomsTab.tsx(4,27): error TS2307: Cannot find module '../components/Messaging' or its corresponding type declarations.
+src/components/manage/RoomsTab.tsx(5,28): error TS2307: Cannot find module '../components/InputField' or its corresponding type declarations.
+src/components/manage/RoomsTab.tsx(54,42): error TS2304: Cannot find name 'setRoomFilter'.
+src/components/manage/RoomsTab.tsx(56,29): error TS2304: Cannot find name 'roomFilter'.
+src/components/manage/RoomsTab.tsx(67,26): error TS2304: Cannot find name 'Filter'.
+src/components/manage/RoomsTab.tsx(71,26): error TS2304: Cannot find name 'ArrowUpDown'.
+src/components/manage/RoomsTab.tsx(78,20): error TS2304: Cannot find name 'filteredRooms'.
+src/components/manage/RoomsTab.tsx(84,102): error TS2304: Cannot find name 'roomFilter'.
+src/components/manage/RoomsTab.tsx(84,137): error TS2304: Cannot find name 'roomFilter'.
+src/components/manage/RoomsTab.tsx(88,24): error TS2304: Cannot find name 'filteredRooms'.
+src/components/manage/RoomsTab.tsx(95,29): error TS2304: Cannot find name 'setSelectedRoom'.
+src/components/manage/RoomsTab.tsx(96,29): error TS2304: Cannot find name 'setShowRoomDetailModal'.
+src/components/manage/SupportTab.tsx(4,27): error TS2307: Cannot find module '../components/Messaging' or its corresponding type declarations.
+src/components/manage/SupportTab.tsx(5,28): error TS2307: Cannot find module '../components/InputField' or its corresponding type declarations.
+src/components/manage/TenantsTab.tsx(4,27): error TS2307: Cannot find module '../components/Messaging' or its corresponding type declarations.
+src/components/manage/TenantsTab.tsx(5,28): error TS2307: Cannot find module '../components/InputField' or its corresponding type declarations.
+src/components/manage/TenantsTab.tsx(25,16): error TS2304: Cannot find name 'tenants'.
+src/components/manage/TenantsTab.tsx(35,20): error TS2304: Cannot find name 'tenants'.
+src/components/manage/TenantsTab.tsx(88,42): error TS2304: Cannot find name 'handleViewProfile'.
+src/components/manage/TenantsTab.tsx(91,28): error TS2304: Cannot find name 'Eye'.
+src/components/manage/TenantsTab.tsx(94,44): error TS2304: Cannot find name 'setActiveTab'.
+src/components/manage/TenantsTab.tsx(108,12): error TS2304: Cannot find name 'AnimatePresence'.
+src/components/manage/TenantsTab.tsx(109,12): error TS2304: Cannot find name 'showTenantProfile'.
+src/components/manage/TenantsTab.tsx(109,33): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(110,209): error TS2304: Cannot find name 'setShowTenantProfile'.
+src/components/manage/TenantsTab.tsx(114,42): error TS2304: Cannot find name 'setShowTenantProfile'.
+src/components/manage/TenantsTab.tsx(117,33): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(117,61): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(120,84): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(122,143): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(123,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(123,141): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(135,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(136,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(137,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(138,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(159,69): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(161,24): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(164,71): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(167,24): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(170,82): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(173,24): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(176,80): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(183,21): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(183,54): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(183,85): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(187,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(190,83): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(193,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(196,82): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(199,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(202,84): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(210,21): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(210,62): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(214,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(217,73): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(220,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(223,45): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(223,139): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(231,20): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(237,80): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(237,152): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(239,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(242,79): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(250,21): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(250,49): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(254,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(257,73): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(260,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(263,83): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(266,26): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(269,73): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(281,22): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(281,56): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(281,93): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(281,123): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(283,38): error TS2304: Cannot find name 'handleRequestProfileUpdate'.
+src/components/manage/TenantsTab.tsx(283,65): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(284,33): error TS2304: Cannot find name 'sendingProfileReminder'.
+src/components/manage/TenantsTab.tsx(284,59): error TS2304: Cannot find name 'profileReminderSent'.
+src/components/manage/TenantsTab.tsx(286,25): error TS2304: Cannot find name 'profileReminderSent'.
+src/components/manage/TenantsTab.tsx(291,24): error TS2304: Cannot find name 'profileReminderSent'.
+src/components/manage/TenantsTab.tsx(293,27): error TS2304: Cannot find name 'sendingProfileReminder'.
+src/components/manage/TenantsTab.tsx(301,22): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(302,39): error TS2304: Cannot find name 'selectedTenant'.
+src/components/manage/TenantsTab.tsx(306,46): error TS2304: Cannot find name 'setShowTenantProfile'.
+src/components/manage/TenantsTab.tsx(306,75): error TS2304: Cannot find name 'setActiveTab'.
+src/components/manage/TenantsTab.tsx(314,13): error TS2304: Cannot find name 'AnimatePresence'.
+src/pages/ManagePage.tsx(862,110): error TS18004: No value exists in scope for the shorthand property 'tenantsData'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(862,170): error TS18004: No value exists in scope for the shorthand property 'handleUpdateRoomStatus'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(862,414): error TS18004: No value exists in scope for the shorthand property 'handleUpdatePassword'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(862,436): error TS18004: No value exists in scope for the shorthand property 'handleSaveProfile'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(862,455): error TS18004: No value exists in scope for the shorthand property 'updateProfileField'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(862,553): error TS18004: No value exists in scope for the shorthand property 'handleRemoveTenant'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(866,112): error TS18004: No value exists in scope for the shorthand property 'tenantsData'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(866,172): error TS18004: No value exists in scope for the shorthand property 'handleUpdateRoomStatus'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(866,416): error TS18004: No value exists in scope for the shorthand property 'handleUpdatePassword'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(866,438): error TS18004: No value exists in scope for the shorthand property 'handleSaveProfile'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(866,457): error TS18004: No value exists in scope for the shorthand property 'updateProfileField'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(866,555): error TS18004: No value exists in scope for the shorthand property 'handleRemoveTenant'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(870,113): error TS18004: No value exists in scope for the shorthand property 'tenantsData'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(870,173): error TS18004: No value exists in scope for the shorthand property 'handleUpdateRoomStatus'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(870,417): error TS18004: No value exists in scope for the shorthand property 'handleUpdatePassword'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(870,439): error TS18004: No value exists in scope for the shorthand property 'handleSaveProfile'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(870,458): error TS18004: No value exists in scope for the shorthand property 'updateProfileField'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(870,556): error TS18004: No value exists in scope for the shorthand property 'handleRemoveTenant'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(874,113): error TS18004: No value exists in scope for the shorthand property 'tenantsData'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(874,173): error TS18004: No value exists in scope for the shorthand property 'handleUpdateRoomStatus'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(874,417): error TS18004: No value exists in scope for the shorthand property 'handleUpdatePassword'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(874,439): error TS18004: No value exists in scope for the shorthand property 'handleSaveProfile'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(874,458): error TS18004: No value exists in scope for the shorthand property 'updateProfileField'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(874,556): error TS18004: No value exists in scope for the shorthand property 'handleRemoveTenant'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(878,114): error TS18004: No value exists in scope for the shorthand property 'tenantsData'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(878,174): error TS18004: No value exists in scope for the shorthand property 'handleUpdateRoomStatus'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(878,418): error TS18004: No value exists in scope for the shorthand property 'handleUpdatePassword'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(878,440): error TS18004: No value exists in scope for the shorthand property 'handleSaveProfile'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(878,459): error TS18004: No value exists in scope for the shorthand property 'updateProfileField'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(878,557): error TS18004: No value exists in scope for the shorthand property 'handleRemoveTenant'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(882,112): error TS18004: No value exists in scope for the shorthand property 'tenantsData'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(882,172): error TS18004: No value exists in scope for the shorthand property 'handleUpdateRoomStatus'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(882,416): error TS18004: No value exists in scope for the shorthand property 'handleUpdatePassword'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(882,438): error TS18004: No value exists in scope for the shorthand property 'handleSaveProfile'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(882,457): error TS18004: No value exists in scope for the shorthand property 'updateProfileField'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(882,555): error TS18004: No value exists in scope for the shorthand property 'handleRemoveTenant'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(886,113): error TS18004: No value exists in scope for the shorthand property 'tenantsData'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(886,173): error TS18004: No value exists in scope for the shorthand property 'handleUpdateRoomStatus'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(886,417): error TS18004: No value exists in scope for the shorthand property 'handleUpdatePassword'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(886,439): error TS18004: No value exists in scope for the shorthand property 'handleSaveProfile'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(886,458): error TS18004: No value exists in scope for the shorthand property 'updateProfileField'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(886,556): error TS18004: No value exists in scope for the shorthand property 'handleRemoveTenant'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(890,112): error TS18004: No value exists in scope for the shorthand property 'tenantsData'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(890,172): error TS18004: No value exists in scope for the shorthand property 'handleUpdateRoomStatus'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(890,416): error TS18004: No value exists in scope for the shorthand property 'handleUpdatePassword'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(890,438): error TS18004: No value exists in scope for the shorthand property 'handleSaveProfile'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(890,457): error TS18004: No value exists in scope for the shorthand property 'updateProfileField'. Either declare one or provide an initializer.
+src/pages/ManagePage.tsx(890,555): error TS18004: No value exists in scope for the shorthand property 'handleRemoveTenant'. Either declare one or provide an initializer.
