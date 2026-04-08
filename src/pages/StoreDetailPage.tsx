@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useToast } from '../context/ToastContext';
 import { useCart } from '../context/CartContext';
-import { CartDrawer } from '../components/CartDrawer';
+import { CartDrawer } from '../components/store/CartDrawer';
 import { User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import {

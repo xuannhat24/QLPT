@@ -9,7 +9,7 @@ import {
   Calendar, Eye, EyeOff, Sparkles, FileClock, Shield, ShieldAlert, Ban, Download,
   MessageCircle, FileSignature, HelpCircle, UserX, UserCheck, Save, Wallet
 } from 'lucide-react';
-import Messaging from '../../components/Messaging';
+import Messaging from '../shared/Messaging';
 
 
 interface TenantsTabProps {
@@ -55,13 +55,64 @@ export const TenantsTab = ({ contractsData, setActiveTab }: TenantsTabProps) => 
 
   return (
     <>
-      <div className="flex flex-col items-center justify-center py-20 text-center">
-                  <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center text-slate-300 mb-6">
-                    <Users className="w-10 h-10" />
+      <div className="flex flex-col gap-8">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-2 font-display">Người thuê ({tenants.length})</h2>
+          <p className="text-slate-500 font-medium">Theo dõi thông tin và hồ sơ của người thuê hiện tại.</p>
+        </div>
+
+        {tenants.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-20 text-center bg-white rounded-3xl border border-slate-200">
+            <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center text-slate-300 mb-6">
+              <Users className="w-10 h-10" />
+            </div>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Chưa có người thuê</h3>
+            <p className="text-slate-500 max-w-sm mb-6">Người thuê sẽ xuất hiện khi bạn tạo Hợp đồng thuê phòng đang có hiệu lực.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {tenants.map(tenant => (
+              <div key={tenant.id} className="bg-white rounded-3xl border border-slate-200 p-6 hover:shadow-xl transition-all flex flex-col group relative">
+                <div className="flex items-center gap-4 mb-6">
+                  <img src={tenant.avatar} alt={tenant.name} className="w-16 h-16 rounded-2xl object-cover shadow-sm bg-slate-100 border border-slate-100" referrerPolicy="no-referrer" />
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-black text-slate-900 text-lg truncate group-hover:text-primary transition-colors">{tenant.name}</h3>
+                    <p className="text-xs font-bold text-slate-400 mt-1 uppercase tracking-widest bg-slate-100 inline-block px-2 py-0.5 rounded-md">{tenant.room}</p>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">Chưa có người thuê</h3>
-                  <p className="text-slate-500 max-w-sm mb-6">Người thuê sẽ xuất hiện khi bạn tạo Hợp đồng thuê phòng đang có hiệu lực.</p>
                 </div>
+
+                <div className="space-y-3 flex-1">
+                  <div className="flex items-center gap-3 text-sm">
+                    <Phone className="w-4 h-4 text-slate-400" />
+                    <span className="font-bold text-slate-700 truncate">{tenant.phone || 'Chưa cập nhật SĐT'}</span>
+                  </div>
+                  
+                  {tenant.id_card_number ? (
+                    <div className="flex items-center gap-3 text-sm">
+                      <BadgeCheck className="w-4 h-4 text-green-500" />
+                      <span className="font-bold text-slate-700">Đã định danh CCCD</span>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-3 text-sm">
+                      <AlertCircle className="w-4 h-4 text-amber-500" />
+                      <span className="font-bold text-amber-600">Hồ sơ chưa đầy đủ</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-2 mt-6 pt-4 border-t border-slate-100">
+                  <button onClick={() => handleViewProfile(tenant)} className="flex-1 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-800 transition-colors">
+                    Hồ sơ
+                  </button>
+                  <button onClick={() => setActiveTab('messages')} className="flex-1 py-2.5 bg-primary/10 text-primary rounded-xl text-xs font-black uppercase tracking-widest hover:bg-primary/20 transition-colors flex justify-center items-center gap-1">
+                    <MessageSquare className="w-4 h-4" /> Chat
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
       {/* Tenant Profile Modal */}
           <AnimatePresence>
           {showTenantProfile && selectedTenant && (

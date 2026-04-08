@@ -9,7 +9,7 @@ import {
   Send,
   Lock
 } from 'lucide-react';
-import { AuthIllustration } from '../components/AuthIllustration';
+import { AuthIllustration } from '../components/auth/AuthIllustration';
 import { supabase } from '../lib/supabase';
 
 export const ForgotPasswordPage = ({ onNavigate }: { onNavigate: (page: string) => void }) => {

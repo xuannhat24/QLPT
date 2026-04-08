@@ -10,7 +10,7 @@ import {
   MessageCircle, FileSignature, HelpCircle, UserX, UserCheck, Save, Send, Smile, Video,
   ChevronDown, RefreshCw
 } from 'lucide-react';
-import Messaging from '../../components/Messaging';
+import Messaging from '../shared/Messaging';
 
 
 interface SupportTabProps {

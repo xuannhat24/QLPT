@@ -2,18 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useToast } from '../context/ToastContext';
 import { useCart } from '../context/CartContext';
-import { CartDrawer } from '../components/CartDrawer';
+import { CartDrawer } from '../components/store/CartDrawer';
 import {
   Search, Plus, LayoutGrid, Armchair, Utensils,
   Sparkles, Trash2, Bed, PlusCircle, X, CheckCircle2, Loader2, ShoppingCart, Store, ShoppingBag, SearchSlash, Smartphone
 } from 'lucide-react';
-import { StoreSearchBar } from '../components/StoreSearchBar';
-import { ProductSkeleton } from '../components/ProductSkeleton';
-import { QuickViewModal } from '../components/QuickViewModal';
+import { StoreSearchBar } from '../components/store/StoreSearchBar';
+import { ProductSkeleton } from '../components/store/ProductSkeleton';
 import { User as SupabaseUser } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import { Eye, ChevronDown } from 'lucide-react';
-import { ProductModal } from '../components/ProductModal';
+import { ProductModal } from '../components/store/ProductModal';
+import { Select } from '../components/store/Select';
 
 interface StorePageProps {
   onNavigate: (page: string, params?: any) => void;
@@ -29,15 +29,20 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
   const [showCart, setShowCart] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [isSearching, setIsSearching] = useState(false);
+  const [sortBy, setSortBy] = useState('newest');
+
+  const sortOptions = [
+    { value: 'newest', label: 'Mới đăng nhất' },
+    { value: 'price_asc', label: 'Giá: Thấp đến Cao' },
+    { value: 'price_desc', label: 'Giá: Cao đến Thấp' }
+  ];
   
   // Pagination State
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
   const ITEMS_PER_PAGE = 12;
 
-  // Quick View State
-  const [selectedProduct, setSelectedProduct] = useState<any>(null);
-  const [showQuickView, setShowQuickView] = useState(false);
   
   const [showCreateModal, setShowCreateModal] = useState(false);
   const { showToast } = useToast();
@@ -64,8 +69,15 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
       let query = supabase
         .from('products')
         .select('*', { count: 'exact' })
-        .order('created_at', { ascending: false })
         .range(from, to);
+      
+      if (sortBy === 'newest') {
+        query = query.order('created_at', { ascending: false });
+      } else if (sortBy === 'price_asc') {
+        query = query.order('price', { ascending: true });
+      } else if (sortBy === 'price_desc') {
+        query = query.order('price', { ascending: false });
+      }
       
       if (debouncedSearch) {
         query = query.or(`title.ilike.%${debouncedSearch}%,description.ilike.%${debouncedSearch}%`);
@@ -104,16 +116,26 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
     }
   };
 
+  // Debounce search effect
+  useEffect(() => {
+    if (searchQuery) setIsSearching(true);
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchQuery);
+      setIsSearching(false);
+    }, 500);
+    return () => clearTimeout(handler);
+  }, [searchQuery]);
+
   // Reset page when filters change
   useEffect(() => {
     setPage(0);
     setHasMore(true);
-  }, [activeCategory, debouncedSearch]);
+  }, [activeCategory, debouncedSearch, sortBy]);
 
   // Initial and Load More fetch
   useEffect(() => {
     fetchProducts(page > 0);
-  }, [activeCategory, debouncedSearch, page]);
+  }, [activeCategory, debouncedSearch, sortBy, page]);
 
   const handleImageChange = (index: number, value: string) => {
     // ... removed old image handler
@@ -146,12 +168,7 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
       </button>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
-        <div className="flex flex-col gap-10">
-          <StoreSearchBar 
-            value={searchQuery} 
-            onChange={setSearchQuery} 
-            onClear={() => setSearchQuery('')} 
-          />
+        <div className="flex flex-col gap-6">
           {/* Hero Banner */}
           <section className="relative h-[250px] md:h-[300px] rounded-[32px] overflow-hidden shadow-2xl">
             <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent z-10"></div>
@@ -187,20 +204,40 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
             </div>
           </section>
 
+          {/* New Search & Sort ToolBar */}
+          <div className="flex flex-col lg:flex-row items-center gap-4">
+            <StoreSearchBar 
+              value={searchQuery} 
+              onChange={setSearchQuery} 
+              onClear={() => setSearchQuery('')} 
+              isSearching={isSearching}
+              className="flex-1"
+            />
+            <div className="flex items-center gap-3 shrink-0 w-full lg:w-max">
+              <span className="text-xs font-bold text-slate-400 uppercase tracking-widest hidden sm:block">Sắp xếp:</span>
+              <Select 
+                options={sortOptions}
+                value={sortBy}
+                onChange={setSortBy}
+                className="flex-1 lg:min-w-[200px]"
+              />
+            </div>
+          </div>
+
           {/* Categories */}
-          <div className="flex items-center gap-4 overflow-x-auto pb-4 scrollbar-hide">
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
             {categories.map((cat) => (
               <button 
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-3 px-6 py-3 rounded-2xl text-sm font-black uppercase tracking-widest transition-all whitespace-nowrap shadow-sm border ${
+                className={`flex items-center justify-center gap-2 px-3 py-3 rounded-xl text-[11px] font-black uppercase tracking-wider transition-all shadow-sm border w-full h-full ${
                   activeCategory === cat.id 
                     ? 'bg-primary text-white border-primary shadow-orange-100' 
                     : 'bg-white text-slate-500 border-slate-100 hover:border-primary/50 hover:text-primary'
                 }`}
               >
-                <cat.icon className="w-5 h-5" />
-                {cat.label}
+                <cat.icon className="w-3.5 h-3.5 shrink-0" />
+                <span className="truncate">{cat.label}</span>
               </button>
             ))}
           </div>
@@ -231,61 +268,38 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
               </div>
             ) : (
               filteredProducts.map((product) => (
-                <motion.div 
-                   key={product.id}
-                   layout
-                   initial={{ opacity: 0, scale: 0.9 }}
-                   animate={{ opacity: 1, scale: 1 }}
-                   whileHover={{ y: -8 }}
-                   className="group bg-white rounded-[24px] overflow-hidden border border-slate-100 hover:shadow-2xl hover:shadow-slate-200/50 transition-all duration-500 flex flex-col"
+                <motion.div
+                  key={product.id}
+                  layout
+                  whileHover={{ y: -5 }}
+                  onClick={() => onNavigate('store-detail', { id: product.id })}
+                  className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all border border-slate-100 cursor-pointer"
                 >
-                   {/* Đã sửa SỰ KIỆN CLICK Điều hướng sang Trang Chi Tiết Mới */}
-                   <div 
-                     className="relative aspect-[4/5] bg-slate-50 overflow-hidden cursor-pointer"
-                     onClick={() => onNavigate('store-detail', { id: product.id })}
-                   >
-                     <img 
-                       alt={product.title} 
-                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
-                       src={product.image_url}
-                       referrerPolicy="no-referrer"
-                     />
-                     
-                     {/* Quick View Overlay */}
-                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                         <button 
-                             onClick={(e) => {
-                                 e.stopPropagation();
-                                 setSelectedProduct(product);
-                                 setShowQuickView(true);
-                             }}
-                             className="bg-white text-slate-900 px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest shadow-2xl flex items-center gap-2 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:bg-primary hover:text-white"
-                         >
-                             <Eye className="w-4 h-4" /> Xem nhanh
-                         </button>
-                     </div>
-
-                     <div className="absolute top-4 left-4 flex flex-col gap-2">
-                        {product.condition && (
-                            <div className="bg-primary text-white text-[10px] font-black px-3 py-1.5 rounded-lg uppercase tracking-widest shadow-lg w-max">
-                              {product.condition}
-                            </div>
-                        )}
-                     </div>
-                   </div>
-                   <div className="p-6 flex flex-col grow">
-                     <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em] mb-2">{product.category}</p>
-                     <h3 
-                       className="text-slate-900 font-bold text-base mb-3 group-hover:text-primary transition-colors font-display line-clamp-2 cursor-pointer"
-                       onClick={() => onNavigate('store-detail', { id: product.id })}
-                     >
-                       {product.title}
-                     </h3>
-                     
-                     <div className="mt-auto pt-4 border-t border-slate-50 flex items-center justify-between">
-                       <span className="text-xl font-black text-slate-900 font-display text-rose-500">{Number(product.price).toLocaleString()}đ</span>
-                     </div>
-                   </div>
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    <img
+                      alt={product.title}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      src={product.image_url}
+                      referrerPolicy="no-referrer"
+                    />
+                    {product.condition && (
+                      <div className="absolute top-2 left-2 text-white text-[10px] font-black px-2 py-1 rounded bg-primary uppercase tracking-widest">
+                        {product.condition}
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-black text-slate-900 line-clamp-1 font-display">{product.title}</h3>
+                    <div className="flex items-center text-primary font-black my-2">
+                      <span className="text-lg">{Number(product.price).toLocaleString()}đ</span>
+                    </div>
+                    <div className="flex items-center gap-3 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                      <span className="flex items-center gap-1">
+                        <LayoutGrid className="w-3 h-3" />
+                        {product.category}
+                      </span>
+                    </div>
+                  </div>
                 </motion.div>
               ))
             )}
@@ -312,30 +326,6 @@ export const StorePage = ({ onNavigate, user, onLogout }: StorePageProps) => {
         </div>
       </main>
 
-      {/* QUICK VIEW MODAL */}
-      <QuickViewModal 
-        isOpen={showQuickView} 
-        onClose={() => setShowQuickView(false)} 
-        product={selectedProduct}
-        onNavigate={onNavigate}
-        onAddToCart={(p) => {
-            if (user?.id === p.owner_id) {
-                showToast('Bạn không thể tự mua hàng của chính mình!', 'warning');
-                return;
-            }
-            addToCart({
-                id: p.id,
-                title: p.title,
-                price: p.price,
-                image_url: p.image_url,
-                condition: p.condition,
-                quantity: 1,
-                owner_id: p.owner_id
-            });
-            showToast('Đã thêm vào giỏ hàng!', 'success');
-            setShowQuickView(false);
-        }}
-      />
 
       <ProductModal 
         isOpen={showCreateModal} 

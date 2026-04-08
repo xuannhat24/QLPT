@@ -7,9 +7,9 @@ import React, { useState, useRef, useEffect, KeyboardEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import Markdown from 'react-markdown';
 import { Send, X, Home, User, Loader2, RefreshCw, Trash2, ChevronRight, ChevronLeft, Bell } from 'lucide-react';
-import { useProBot, Message } from '../hooks/useProBot';
-import { useListingNotifications } from '../hooks/useListingNotifications';
-import { Listing } from '../lib/supabase';
+import { useProBot, Message } from '../../hooks/useProBot';
+import { useListingNotifications } from '../../hooks/useListingNotifications';
+import { Listing } from '../../lib/supabase';
 
 // ─────────────────────────────────────────────────────────────
 // SUB-COMPONENTS

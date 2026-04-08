@@ -4,9 +4,9 @@ import {
   X, PlusCircle, CheckCircle2, Loader2, Camera, Tag, Box, 
   ShieldCheck, MapPin, LayoutGrid, Info, Eye
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { supabase } from '../../lib/supabase';
 import { User } from '@supabase/supabase-js';
-import { useToast } from '../context/ToastContext';
+import { useToast } from '../../context/ToastContext';
 
 interface ProductModalProps {
   isOpen: boolean;

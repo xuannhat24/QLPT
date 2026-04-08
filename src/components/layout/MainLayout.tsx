@@ -2,8 +2,8 @@ import React from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Header, Page } from './Header';
 import { Footer } from './Footer';
-import ProBot from './ProBot';
-import { useAuth } from '../context/AuthContext';
+import ProBot from '../shared/ProBot';
+import { useAuth } from '../../context/AuthContext';
 
 export const MainLayout = () => {
   const { user, logout } = useAuth();
@@ -26,21 +26,32 @@ export const MainLayout = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const isStoreRelated = ['store', 'store-detail', 'my-store', 'checkout'].includes(getActivePath());
+  const path = getActivePath();
+  const isPortal = ['manage', 'tenant', 'admin', 'my-store'].includes(path);
+  const isStoreRelated = ['store', 'store-detail', 'checkout'].includes(path);
+
+  // If we are on a portal page but user is null (e.g. during logout transition), 
+  // return null to avoid flashing stale UI while waiting for redirect.
+  if (isPortal && !user) {
+    return null;
+  }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-slate-50">
       <Header 
         user={user} 
-        onLogout={logout} 
+        onLogout={async () => {
+          await logout();
+          navigate('/');
+        }} 
         onNavigate={handleNavigate} 
-        activePath={getActivePath()} 
+        activePath={path} 
       />
-      <main className="flex-grow">
+      <main className={`flex-grow ${isPortal ? 'bg-slate-50' : ''}`}>
         <Outlet />
       </main>
-      <Footer />
-      {!isStoreRelated && <ProBot onNavigate={handleNavigate} />}
+      {!isPortal && <Footer />}
+      {!isPortal && !isStoreRelated && <ProBot onNavigate={handleNavigate} />}
     </div>
   );
 };

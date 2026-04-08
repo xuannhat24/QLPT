@@ -17,8 +17,8 @@ import { StoreDetailPage } from './pages/StoreDetailPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { MyStorePage } from './pages/MyStorePage';
 
-import { MainLayout } from './components/MainLayout';
-import { AuthLayout } from './components/AuthLayout';
+import { MainLayout } from './components/layout/MainLayout';
+import { AuthLayout } from './components/layout/AuthLayout';
 import { useAuth } from './context/AuthContext';
 import { useToast } from './context/ToastContext';
 
@@ -33,32 +33,58 @@ const LegacyPageWrapper = ({ Component, requireAuth, allowedRoles }: { Component
   const handleNavigate = (page: string, navParams?: any) => {
     let url = page === 'home' ? '/' : `/${page}`;
     if (navParams) {
-      const sp = new URLSearchParams(navParams).toString();
+      const serializableParams = { ...navParams };
+      for (const key in serializableParams) {
+        if (typeof serializableParams[key] === 'object' && serializableParams[key] !== null) {
+          serializableParams[key] = JSON.stringify(serializableParams[key]);
+        }
+      }
+      const sp = new URLSearchParams(serializableParams).toString();
       if (sp) url += `?${sp}`;
     }
     navigate(url);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const params = Object.fromEntries(searchParams.entries());
+  const rawParams = Object.fromEntries(searchParams.entries());
+  const params: Record<string, any> = {};
+  for (const key in rawParams) {
+    try {
+      if (rawParams[key].startsWith('{') || rawParams[key].startsWith('[')) {
+        params[key] = JSON.parse(rawParams[key]);
+      } else {
+        params[key] = rawParams[key];
+      }
+    } catch (e) {
+      params[key] = rawParams[key];
+    }
+  }
 
   useEffect(() => {
     if (!loading) {
       if (requireAuth && !user) {
-        navigate('/login');
-        showToast('Vui lòng đăng nhập để tiếp tục', 'warning');
+        // Only navigate and show toast if we're not already heading to login
+        if (location.pathname !== '/login') {
+          navigate('/login', { replace: true });
+          showToast('Vui lòng đăng nhập để tiếp tục', 'warning');
+        }
       } else if (allowedRoles && role && !allowedRoles.includes(role)) {
-        navigate('/');
-        showToast('Bạn không có quyền truy cập trang này', 'error');
+        if (location.pathname !== '/') {
+          navigate('/', { replace: true });
+          showToast('Bạn không có quyền truy cập trang này', 'error');
+        }
       }
     }
-  }, [loading, user, role, requireAuth, allowedRoles, navigate, showToast]);
+  }, [loading, user, role, requireAuth, allowedRoles, navigate, showToast, location.pathname]);
 
-  if (loading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (loading || (requireAuth && !user)) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
   }
 
-  if (requireAuth && !user) return null;
   if (allowedRoles && role && !allowedRoles.includes(role)) return null;
 
   return (
@@ -73,7 +99,10 @@ const LegacyPageWrapper = ({ Component, requireAuth, allowedRoles }: { Component
       <Component 
         onNavigate={handleNavigate} 
         user={user} 
-        onLogout={logout} 
+        onLogout={async () => {
+          await logout();
+          navigate('/', { replace: true });
+        }} 
         params={params} 
         initialParams={params}
       />
@@ -120,7 +149,7 @@ export default function App() {
           />
           <Route 
             path="/my-store" 
-            element={<LegacyPageWrapper Component={MyStorePage} requireAuth allowedRoles={['landlord', 'admin']} />} 
+            element={<LegacyPageWrapper Component={MyStorePage} requireAuth allowedRoles={['tenant', 'landlord', 'admin']} />} 
           />
         </Route>
 

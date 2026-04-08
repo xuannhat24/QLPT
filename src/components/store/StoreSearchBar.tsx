@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, X } from 'lucide-react';
+import { Search, X, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 interface StoreSearchBarProps {
@@ -8,13 +8,20 @@ interface StoreSearchBarProps {
   onClear: () => void;
   placeholder?: string;
   className?: string;
+  isSearching?: boolean;
 }
 
-export const StoreSearchBar = ({ value, onChange, onClear, placeholder = "Tìm kiếm đồ dùng giá hời...", className = "" }: StoreSearchBarProps) => {
+export const StoreSearchBar = ({ value, onChange, onClear, placeholder = "Tìm kiếm đồ dùng giá hời...", className = "", isSearching = false }: StoreSearchBarProps) => {
   return (
     <div className={`relative w-full group ${className}`}>
       {/* Icon Search */}
-      <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-4.5 h-4.5 group-focus-within:text-primary transition-colors" />
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">
+        {isSearching ? (
+          <Loader2 className="w-4.5 h-4.5 animate-spin" />
+        ) : (
+          <Search className="w-4.5 h-4.5" />
+        )}
+      </div>
       
       {/* Search Input */}
       <input 

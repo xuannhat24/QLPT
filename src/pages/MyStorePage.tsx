@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { User as SupabaseUser } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
-import { ProductModal } from '../components/ProductModal';
+import { ProductModal } from '../components/store/ProductModal';
 
 interface MyStorePageProps {
   onNavigate: (page: string, params?: any) => void;
@@ -159,7 +159,6 @@ export const MyStorePage = ({ onNavigate, user, onLogout }: MyStorePageProps) =>
   };
 
   useEffect(() => {
-    if (!user) { onNavigate('login'); return; }
     fetchData();
   }, [user, activeTab]);
 
@@ -481,9 +480,8 @@ export const MyStorePage = ({ onNavigate, user, onLogout }: MyStorePageProps) =>
           {/* Content */}
           <div className="bg-white rounded-[32px] shadow-sm border border-slate-200 p-3 sm:p-6 min-h-[50vh]">
             {loading ? (
-              <div className="flex flex-col items-center justify-center h-64">
-                <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
-                <p className="font-bold text-slate-400">Đang tải dữ liệu...</p>
+              <div className="flex items-center justify-center h-64">
+                <Loader2 className="w-12 h-12 text-primary animate-spin" />
               </div>
             ) : activeTab === 'store' ? (
               products.length === 0 ? (

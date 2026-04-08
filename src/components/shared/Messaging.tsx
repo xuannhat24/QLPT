@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { supabase } from '../lib/supabase';
+import { supabase } from '../../lib/supabase';
 import { motion } from 'framer-motion';
 import { 
   MessageCircle, Edit3, Settings, Search, Users, Phone, Video, Info, 

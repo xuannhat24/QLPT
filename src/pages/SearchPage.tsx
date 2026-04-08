@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 
 
-import { Select } from '../components/Select';
+import { Select } from '../components/store/Select';
 import { supabase } from '../lib/supabase';
 import { 
   Home, 

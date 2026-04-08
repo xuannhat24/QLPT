@@ -54,7 +54,16 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   const logout = async () => {
-    await supabase.auth.signOut();
+    try {
+      await supabase.auth.signOut();
+      // Force clear all local states to be sure
+      setSession(null);
+      setDbRole(null);
+      // Optional: Force reload to clear any hung memory/states if needed
+      // window.location.href = '/';
+    } catch (error) {
+      console.error('Logout error:', error);
+    }
   };
 
   const currentRole = dbRole || session?.user?.user_metadata?.role;
