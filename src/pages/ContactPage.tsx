@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
+
+
 import { 
   Home, 
   MapPin, 
@@ -25,7 +25,7 @@ export const ContactPage = ({ onNavigate, user, onLogout }: ContactPageProps) =>
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       {/* Header */}
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate} activePath="contact" />
+      
 
       {/* Main Content */}
       <main className="w-full max-w-7xl mx-auto px-6 py-12 space-y-16 flex-1">
@@ -218,7 +218,7 @@ export const ContactPage = ({ onNavigate, user, onLogout }: ContactPageProps) =>
       </main>
 
       {/* Footer */}
-      <Footer />
+      
     </div>
   );
 };

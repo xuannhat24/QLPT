@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
 import { useToast } from '../context/ToastContext';
 import { useCart } from '../context/CartContext';
 import { supabase } from '../lib/supabase';
@@ -161,8 +159,7 @@ export const CheckoutPage = ({ onNavigate, user, onLogout, params }: CheckoutPag
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate as any} activePath="store" />
-
+      
       <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
          <div className="mb-6">
             <button 
@@ -347,7 +344,6 @@ export const CheckoutPage = ({ onNavigate, user, onLogout, params }: CheckoutPag
          </div>
       </main>
 
-      <Footer />
-    </div>
+          </div>
   );
 };

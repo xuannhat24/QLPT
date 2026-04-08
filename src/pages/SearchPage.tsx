@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
-import { Select } from '../components/Select';
+
+
+import { Select } from '../components/store/Select';
 import { supabase } from '../lib/supabase';
 import { 
   Home, 
@@ -96,7 +96,7 @@ export const SearchPage = ({ onNavigate, user, onLogout, initialParams }: Search
 
   return (
     <div className="relative flex min-h-screen w-full flex-col bg-slate-50">
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate} activePath="search" />
+      
 
       <main className="max-w-7xl mx-auto w-full px-4 py-6 md:px-10 flex-1">
         <div className="mb-6">
@@ -363,7 +363,7 @@ export const SearchPage = ({ onNavigate, user, onLogout, initialParams }: Search
         </div>
       </main>
 
-      <Footer />
+      
     </div>
   );
 };

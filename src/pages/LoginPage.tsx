@@ -10,7 +10,7 @@ import {
   Smartphone,
   Phone
 } from 'lucide-react';
-import { AuthIllustration } from '../components/AuthIllustration';
+import { AuthIllustration } from '../components/auth/AuthIllustration';
 import { supabase } from '../lib/supabase';
 
 export const LoginPage = ({ onNavigate }: { onNavigate: (page: string) => void }) => {

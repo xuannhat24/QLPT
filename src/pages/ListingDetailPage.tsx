@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
+
+
 import { User } from '@supabase/supabase-js';
 import {
   MapPin,
@@ -359,7 +359,7 @@ export const ListingDetailPage = ({ onNavigate, user, onLogout, params }: Listin
 
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col">
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate as any} activePath="listing-detail" />
+      
 
       <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         {/* Breadcrumb */}
@@ -654,7 +654,7 @@ export const ListingDetailPage = ({ onNavigate, user, onLogout, params }: Listin
         </div>
       )}
 
-      <Footer />
+      
     </div>
   );
 };

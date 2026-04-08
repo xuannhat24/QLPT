@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
 import { useToast } from '../context/ToastContext';
 import {
   LayoutGrid, Trash2, Edit3, PlusCircle, X, CheckCircle2, Loader2, ArrowLeft,
@@ -10,7 +8,7 @@ import {
 } from 'lucide-react';
 import { User as SupabaseUser } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
-import { ProductModal } from '../components/ProductModal';
+import { ProductModal } from '../components/store/ProductModal';
 
 interface MyStorePageProps {
   onNavigate: (page: string, params?: any) => void;
@@ -161,7 +159,6 @@ export const MyStorePage = ({ onNavigate, user, onLogout }: MyStorePageProps) =>
   };
 
   useEffect(() => {
-    if (!user) { onNavigate('login'); return; }
     fetchData();
   }, [user, activeTab]);
 
@@ -444,8 +441,7 @@ export const MyStorePage = ({ onNavigate, user, onLogout }: MyStorePageProps) =>
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
-      <Header user={user} onLogout={onLogout} onNavigate={onNavigate} activePath="my-store" />
-
+      
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full flex-grow">
         <div className="flex flex-col gap-8">
 
@@ -484,9 +480,8 @@ export const MyStorePage = ({ onNavigate, user, onLogout }: MyStorePageProps) =>
           {/* Content */}
           <div className="bg-white rounded-[32px] shadow-sm border border-slate-200 p-3 sm:p-6 min-h-[50vh]">
             {loading ? (
-              <div className="flex flex-col items-center justify-center h-64">
-                <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
-                <p className="font-bold text-slate-400">Đang tải dữ liệu...</p>
+              <div className="flex items-center justify-center h-64">
+                <Loader2 className="w-12 h-12 text-primary animate-spin" />
               </div>
             ) : activeTab === 'store' ? (
               products.length === 0 ? (
@@ -558,7 +553,6 @@ export const MyStorePage = ({ onNavigate, user, onLogout }: MyStorePageProps) =>
         onSuccess={fetchData} 
       />
 
-      <Footer />
-    </div>
+          </div>
   );
 };

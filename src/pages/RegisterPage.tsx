@@ -11,7 +11,7 @@ import {
   UserCircle,
   Smartphone
 } from 'lucide-react';
-import { AuthIllustration } from '../components/AuthIllustration';
+import { AuthIllustration } from '../components/auth/AuthIllustration';
 import { supabase } from '../lib/supabase';
 
 export const RegisterPage = ({ onNavigate }: { onNavigate: (page: string) => void }) => {

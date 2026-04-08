@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 import { Home, User, LogOut } from 'lucide-react';
 import { User as SupabaseUser } from '@supabase/supabase-js';
-import { NotificationBell } from './NotificationBell';
+import { NotificationBell } from '../shared/NotificationBell';
 
 export type Page = 'home' | 'login' | 'register' | 'store' | 'manage' | 'contact' | 'search' | 'tenant' | 'admin' | 'listing-detail' | 'my-store';
 
@@ -18,7 +18,7 @@ export const Header = ({ user, onLogout, onNavigate, activePath, children }: Hea
 
   React.useEffect(() => {
     if (user?.id) {
-      import('../lib/supabase').then(({ supabase }) => {
+      import('../../lib/supabase').then(({ supabase }) => {
         supabase.from('profiles').select('role').eq('id', user.id).single()
           .then(({ data, error }) => {
              if (!error && data) setDbRole(data.role);

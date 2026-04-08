@@ -1,9 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
 import { useToast } from '../context/ToastContext';
 import { useCart } from '../context/CartContext';
-import { CartDrawer } from '../components/CartDrawer';
+import { CartDrawer } from '../components/store/CartDrawer';
 import { User } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import {
@@ -219,13 +217,7 @@ export const StoreDetailPage = ({ onNavigate, user, onLogout, params }: StoreDet
         )}
       </button>
 
-      <Header 
-        user={user} 
-        onLogout={onLogout} 
-        onNavigate={onNavigate as any} 
-        activePath="store" 
-      />
-
+      
       <main className="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
         {/* Breadcrumb Navigation */}
         <div className="text-sm font-semibold text-slate-400 mb-8 flex items-center space-x-2">
@@ -437,7 +429,6 @@ export const StoreDetailPage = ({ onNavigate, user, onLogout, params }: StoreDet
         )}
       </main>
 
-      <Footer />
-    </div>
+          </div>
   );
 };
